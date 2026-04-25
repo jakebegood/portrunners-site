@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PortRunners — The Drayage Marketplace</title>
+<meta name="description" content="The direct freight marketplace connecting LA/Long Beach truckers with shippers. No broker markup. Flat 5% fee. Move more, keep more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080A0C;--deep:#0D1117;--surface:#141920;--border:#1E2730;--border-light:#2A3540;--teal:#00C9A7;--teal-glow:rgba(0,201,167,0.15);--orange:#FF6B35;--white:#F0F4F8;--muted:#6B7A8D;--mono:'Space Mono',monospace;--sans:'Barlow',sans-serif;--cond:'Barlow Condensed',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--border-light)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:all 0.3s}
+nav.scrolled{background:rgba(8,10,12,0.92);border-color:var(--border);backdrop-filter:blur(12px)}
+.logo{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:0.08em;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:28px;height:28px;border:1.5px solid var(--teal);display:flex;align-items:center;justify-content:center;position:relative}
+.logo-mark::before{content:'';position:absolute;width:10px;height:10px;background:var(--teal);clip-path:polygon(50% 0%,100% 100%,0% 100%)}
+.nav-right{display:flex;align-items:center;gap:32px}
+.nav-link{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color 0.2s}
+.nav-link:hover{color:var(--white)}
+.nav-cta{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;background:transparent;border:1px solid var(--teal);color:var(--teal);padding:8px 18px;text-decoration:none;transition:all 0.2s}
+.nav-cta:hover{background:var(--teal);color:var(--black)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:120px 40px 80px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(30,39,48,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(30,39,48,0.5) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb-teal{width:500px;height:500px;background:radial-gradient(circle,rgba(0,201,167,0.12) 0%,transparent 70%);top:-100px;right:-100px;animation:orb-drift 12s ease-in-out infinite alternate}
+.orb-orange{width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,53,0.08) 0%,transparent 70%);bottom:0;left:100px;animation:orb-drift 16s ease-in-out infinite alternate-reverse}
+@keyframes orb-drift{from{transform:translate(0,0)}to{transform:translate(30px,20px)}}
+.hero-left,.hero-right{position:relative;z-index:2}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fade-up 0.8s ease forwards 0.2s;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--teal)}
+.hero-headline{font-family:var(--cond);font-size:clamp(56px,7vw,100px);font-weight:800;line-height:0.92;letter-spacing:-0.02em;text-transform:uppercase;opacity:0;animation:fade-up 0.9s ease forwards 0.35s}
+.hero-headline .teal{color:var(--teal)}.hero-headline .orange{color:var(--orange)}
+.hero-headline .outline{-webkit-text-stroke:1.5px var(--white);color:transparent}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(240,244,248,0.6);line-height:1.7;margin-top:28px;opacity:0;animation:fade-up 0.9s ease forwards 0.5s}
+.hero-stats{display:flex;gap:36px;margin-top:44px;opacity:0;animation:fade-up 0.9s ease forwards 0.65s}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat-num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--white);line-height:1}
+.stat-num .accent{color:var(--teal)}
+.stat-label{font-size:11px;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase}
+.stat-divider{width:1px;background:var(--border-light);align-self:stretch}
+.hero-right{opacity:0;animation:fade-up 1s ease forwards 0.7s}
+.mock-header{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.mock-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.load-cards{display:flex;flex-direction:column;gap:8px}
+.load-card{background:var(--surface);border:1px solid var(--border);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:8px;position:relative;overflow:hidden;transition:border-color 0.2s}
+.load-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--teal)}
+.load-card.orange-accent::before{background:var(--orange)}
+.load-card:hover{border-color:var(--border-light)}
+.load-route{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--white);letter-spacing:0.05em}
+.load-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.load-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.load-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--border-light);color:var(--muted)}
+.load-rate{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--teal);text-align:right;align-self:start}
+.load-rate.orange{color:var(--orange)}
+.load-status{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-align:right}
+.accept-btn{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;background:var(--teal);border:none;color:var(--black);padding:8px 16px;font-weight:700;align-self:end;white-space:nowrap;cursor:pointer}
+.waitlist-wrap{margin-top:44px;opacity:0;animation:fade-up 0.9s ease forwards 0.8s}
+.waitlist-label{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.waitlist-toggle{display:flex;margin-bottom:12px}
+.toggle-btn{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:7px 16px;border:1px solid var(--border-light);background:transparent;color:var(--muted);cursor:pointer;transition:all 0.2s}
+.toggle-btn:first-child{border-right:none}
+.toggle-btn.active{background:var(--surface);border-color:var(--teal);color:var(--teal)}
+.waitlist-form{display:flex;max-width:480px}
+.waitlist-input{flex:1;background:var(--surface);border:1px solid var(--border-light);border-right:none;color:var(--white);font-family:var(--mono);font-size:13px;padding:14px 18px;outline:none;transition:border-color 0.2s;letter-spacing:0.02em}
+.waitlist-input::placeholder{color:var(--muted)}
+.waitlist-input:focus{border-color:var(--teal)}
+.waitlist-submit{background:var(--teal);border:1px solid var(--teal);color:var(--black);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:14px 24px;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.waitlist-submit:hover{background:transparent;color:var(--teal)}
+.waitlist-note{font-size:12px;color:var(--muted);margin-top:10px;font-family:var(--mono);letter-spacing:0.05em}
+.waitlist-note span{color:var(--orange)}
+.success-msg{display:none;font-family:var(--mono);font-size:13px;color:var(--teal);padding:16px 20px;border:1px solid var(--teal);background:var(--teal-glow);max-width:480px;letter-spacing:0.05em}
+.success-msg.show{display:block}
+.ticker{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;overflow:hidden;background:var(--deep);position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--deep),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--deep),transparent)}
+.ticker-track{display:flex;animation:ticker 28s linear infinite;width:max-content}
+.ticker-item{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;white-space:nowrap;padding:0 32px;color:var(--muted);display:flex;align-items:center;gap:32px}
+.ticker-item .dot{width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.ticker-item .dot.orange{background:var(--orange)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section{padding:100px 40px}
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:60px;gap:40px}
+.section-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-tag::before{content:'';display:block;width:20px;height:1px;background:var(--teal)}
+.section-title{font-family:var(--cond);font-size:clamp(36px,5vw,56px);font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.95}
+.section-desc{max-width:360px;color:rgba(240,244,248,0.55);font-size:15px;font-weight:300;line-height:1.7;padding-top:8px}
+.problem-section{background:var(--deep);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:100px 40px}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px}
+.problem-col{padding:52px 48px}
+.problem-col.old{background:#0A0C0F}.problem-col.new{background:var(--surface)}
+.col-label{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:32px;padding:6px 12px;display:inline-block;border:1px solid}
+.old .col-label{color:var(--muted);border-color:var(--border-light)}
+.new .col-label{color:var(--teal);border-color:var(--teal)}
+.col-headline{font-family:var(--cond);font-size:36px;font-weight:800;text-transform:uppercase;line-height:0.95;margin-bottom:28px}
+.old .col-headline{color:rgba(240,244,248,0.4)}.new .col-headline{color:var(--white)}
+.comparison-list{list-style:none;display:flex;flex-direction:column;gap:16px}
+.comparison-item{display:flex;align-items:flex-start;gap:14px;font-size:14px;line-height:1.6}
+.old .comparison-item{color:rgba(240,244,248,0.45)}.new .comparison-item{color:rgba(240,244,248,0.8)}
+.item-icon{flex-shrink:0;font-family:var(--mono);font-size:13px;padding-top:1px}
+.old .item-icon{color:var(--muted)}.new .item-icon{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.step{background:var(--black);padding:48px 36px;position:relative;transition:background 0.3s}
+.step:hover{background:var(--surface)}
+.step-num{font-family:var(--mono);font-size:56px;font-weight:700;color:var(--border-light);line-height:1;margin-bottom:20px}
+.step-icon{font-size:24px;margin-bottom:16px;display:block}
+.step-title{font-family:var(--cond);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:12px}
+.step-body{font-size:14px;font-weight:300;color:rgba(240,244,248,0.55);line-height:1.7}
+.step-accent{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.step:hover .step-accent{transform:scaleX(1)}
+.numbers-section{padding:100px 40px;background:var(--black);border-top:1px solid var(--border)}
+.numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px}
+.number-card{background:var(--black);padding:48px 36px;position:relative;overflow:hidden;transition:background 0.3s}
+.number-card:hover{background:var(--surface)}
+.number-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.number-card:hover::before{transform:scaleX(1)}
+.number-big{font-family:var(--mono);font-size:clamp(36px,3.5vw,54px);font-weight:700;color:var(--white);line-height:1;margin-bottom:8px}
+.number-big .accent{color:var(--teal)}.number-big .orange{color:var(--orange)}
+.number-label{font-family:var(--cond);font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:rgba(240,244,248,0.7);margin-bottom:8px}
+.number-sub{font-size:13px;color:var(--muted);line-height:1.5}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.split-panel{padding:64px 52px;position:relative;overflow:hidden}
+.split-panel.trucker{background:var(--deep)}.split-panel.shipper{background:var(--surface)}
+.panel-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:28px;padding:6px 12px;display:inline-block;border:1px solid}
+.trucker .panel-tag{color:var(--teal);border-color:var(--teal)}
+.shipper .panel-tag{color:var(--orange);border-color:var(--orange)}
+.panel-headline{font-family:var(--cond);font-size:clamp(30px,3.5vw,44px);font-weight:800;text-transform:uppercase;line-height:0.95;letter-spacing:-0.01em;margin-bottom:24px}
+.panel-body{font-size:15px;font-weight:300;color:rgba(240,244,248,0.6);line-height:1.7;margin-bottom:36px}
+.perks{list-style:none;display:flex;flex-direction:column;gap:14px}
+.perk{display:flex;align-items:flex-start;gap:14px;font-size:14px;color:rgba(240,244,248,0.75)}
+.perk-icon{font-family:var(--mono);font-size:11px;color:var(--teal);padding-top:2px;flex-shrink:0}
+.shipper .perk-icon{color:var(--orange)}
+.panel-decoration{position:absolute;bottom:-20px;right:-20px;font-family:var(--mono);font-size:120px;font-weight:700;opacity:0.03;line-height:1;pointer-events:none}
+.trust-section{padding:100px 40px;background:var(--deep);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px}
+.trust-card{background:var(--deep);padding:44px 36px;transition:background 0.3s}
+.trust-card:hover{background:var(--surface)}
+.trust-icon{width:48px;height:48px;border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+.trust-title{font-family:var(--cond);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:12px}
+.trust-body{font-size:14px;font-weight:300;color:rgba(240,244,248,0.55);line-height:1.7}
+.fee-section{padding:100px 40px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.fee-number{font-family:var(--mono);font-size:clamp(100px,14vw,180px);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(0,201,167,0.3);line-height:0.85;display:block;position:relative}
+.fee-number .fill{position:absolute;inset:0;-webkit-text-stroke:0;background:linear-gradient(135deg,var(--teal) 0%,rgba(0,201,167,0.5) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fee-label{font-family:var(--cond);font-size:28px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:rgba(240,244,248,0.7);margin-top:16px}
+.fee-sub{font-size:14px;color:var(--muted);margin-top:8px;font-family:var(--mono);letter-spacing:0.05em}
+.fee-comparison{display:flex;flex-direction:column;gap:16px}
+.fee-row{display:flex;align-items:center;gap:16px;padding:20px 24px;border:1px solid var(--border);background:var(--surface)}
+.fee-row.highlight{border-color:var(--teal);background:rgba(0,201,167,0.05)}
+.fee-who{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);flex:1}
+.fee-row.highlight .fee-who{color:var(--teal)}
+.fee-pct{font-family:var(--mono);font-size:22px;font-weight:700;color:rgba(240,244,248,0.3)}
+.fee-row.highlight .fee-pct{color:var(--teal)}
+.fee-bar-wrap{flex:1;height:4px;background:var(--border)}
+.fee-bar{height:100%;background:rgba(240,244,248,0.2)}
+.fee-row.highlight .fee-bar{background:var(--teal)}
+.social-section{padding:100px 40px;background:var(--black);border-top:1px solid var(--border)}
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px}
+.quote-card{background:var(--black);padding:40px 36px;transition:background 0.3s}
+.quote-card:hover{background:var(--surface)}
+.quote-mark{font-family:var(--mono);font-size:36px;color:var(--teal);opacity:0.4;line-height:1;margin-bottom:16px}
+.quote-card.orange-q .quote-mark{color:var(--orange)}
+.quote-text{font-size:15px;font-weight:300;color:rgba(240,244,248,0.75);line-height:1.7;margin-bottom:24px;font-style:italic}
+.quote-name{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--white);letter-spacing:0.08em}
+.quote-role{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.08em;margin-top:4px}
+.final-cta{padding:100px 40px;border-top:1px solid var(--border);display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--deep)}
+.final-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.final-eyebrow::before,.final-eyebrow::after{content:'';display:block;width:32px;height:1px;background:var(--teal)}
+.final-title{font-family:var(--cond);font-size:clamp(44px,7vw,88px);font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.92;margin-bottom:20px;max-width:700px}
+.final-sub{color:rgba(240,244,248,0.5);font-size:15px;font-weight:300;margin-bottom:36px;font-family:var(--mono);letter-spacing:0.05em}
+.final-toggle{display:flex;margin-bottom:16px}
+.final-form{display:flex;width:100%;max-width:460px}
+.final-input{flex:1;background:var(--surface);border:1px solid var(--border-light);border-right:none;color:var(--white);font-family:var(--mono);font-size:13px;padding:16px 20px;outline:none;letter-spacing:0.02em;transition:border-color 0.2s}
+.final-input::placeholder{color:var(--muted)}
+.final-input:focus{border-color:var(--teal)}
+.final-submit{background:var(--teal);border:1px solid var(--teal);color:var(--black);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:16px 28px;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.final-submit:hover{background:transparent;color:var(--teal)}
+.final-note{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px;letter-spacing:0.08em}
+footer{padding:32px 40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.footer-left{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.08em}
+.footer-links{display:flex;gap:24px}
+.footer-link{font-family:var(--mono);font-size:10px;color:var(--border-light);letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:color 0.2s}
+.footer-link:hover{color:var(--muted)}
+.footer-right{font-family:var(--mono);font-size:10px;color:var(--border-light);letter-spacing:0.12em;text-transform:uppercase}
+@keyframes fade-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}.reveal-delay-2{transition-delay:0.2s}.reveal-delay-3{transition-delay:0.3s}
+@media(max-width:900px){
+nav{padding:16px 20px}.nav-link{display:none}
+.hero{grid-template-columns:1fr;padding:100px 20px 60px;min-height:auto}
+.hero-right{display:none}.hero-stats{gap:20px;flex-wrap:wrap}.stat-divider{display:none}
+.steps,.problem-grid,.split,.trust-grid,.quote-grid{grid-template-columns:1fr}
+.numbers-grid{grid-template-columns:repeat(2,1fr)}
+.fee-section{grid-template-columns:1fr;gap:40px}
+.section,.problem-section,.numbers-section,.trust-section,.social-section{padding:70px 20px}
+.section-header{flex-direction:column}.section-desc{max-width:100%}
+.split-panel{padding:44px 28px}.problem-col{padding:36px 28px}
+footer{flex-direction:column;gap:12px;text-align:center}.footer-links{justify-content:center}
+.final-form,.waitlist-form{flex-direction:column;max-width:100%}
+.final-input,.waitlist-input{border-right:1px solid var(--border-light);border-bottom:none}
+.final-submit,.waitlist-submit{width:100%}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="#" class="logo"><div class="logo-mark"></div>PORTRUNNERS</a>
+  <div class="nav-right">
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="#truckers" class="nav-link">Truckers</a>
+    <a href="#shippers" class="nav-link">Shippers</a>
+    <a href="#waitlist" class="nav-cta">Get early access</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="orb orb-teal"></div><div class="orb orb-orange"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">LA / Long Beach Port Corridor</div>
+    <h1 class="hero-headline">The<br><span class="teal">Drayage</span><br><span class="outline">Marketplace</span><br><span class="orange">Rebuilt.</span></h1>
+    <p class="hero-sub">Direct connections between port truckers and shippers. No broker in the middle. No inflated margins. Just freight that moves.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num"><span class="accent">5</span>%</span><span class="stat-label">Flat fee</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">LA<span class="accent">/</span>LB</span><span class="stat-label">Port focus</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">0</span><span class="stat-label">Broker markup</span></div>
+    </div>
+    <div class="waitlist-wrap" id="waitlist">
+      <div class="waitlist-label">// Join the waitlist</div>
+      <div class="waitlist-toggle">
+        <button class="toggle-btn active" onclick="setRole(this,'Trucker')">Trucker</button>
+        <button class="toggle-btn" onclick="setRole(this,'Shipper')">Shipper</button>
+      </div>
+      <form class="waitlist-form" onsubmit="submitWaitlist(event,'hero')">
+        <input class="waitlist-input" type="email" id="hero-email" placeholder="your@email.com" required>
+        <button class="waitlist-submit" type="submit">Get early access →</button>
+      </form>
+      <div class="success-msg" id="hero-success">✓ You're on the list. We'll be in touch soon.</div>
+      <p class="waitlist-note">Launching 2025 · <span id="role-label">Trucker</span> spots filling fast</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="mock-header"><span>// Live load board</span><span class="mock-dot"></span></div>
+    <div class="load-cards">
+      <div class="load-card"><div><div class="load-route">POLA Terminal → Commerce, CA</div><div class="load-meta">20' dry van · Avail now · 18 mi</div><div class="load-tags"><span class="load-tag">FMCSA verified</span><span class="load-tag">Instant pay</span></div></div><div><div class="load-rate">$480</div><div class="load-status">Open</div><button class="accept-btn">Accept</button></div></div>
+      <div class="load-card orange-accent"><div><div class="load-route">POLB Pier T → Ontario, CA</div><div class="load-meta">40' reefer · Avail 14:00 · 34 mi</div><div class="load-tags"><span class="load-tag">Hazmat OK</span><span class="load-tag">Per diem alert</span></div></div><div><div class="load-rate orange">$740</div><div class="load-status">3 hrs left</div><button class="accept-btn" style="background:var(--orange)">Accept</button></div></div>
+      <div class="load-card"><div><div class="load-route">LBCT → Torrance, CA</div><div class="load-meta">40' standard · Tomorrow 08:00 · 12 mi</div><div class="load-tags"><span class="load-tag">Recurring</span><span class="load-tag">Preferred rate</span></div></div><div><div class="load-rate">$390</div><div class="load-status">Open</div><button class="accept-btn">Accept</button></div></div>
+      <div class="load-card"><div><div class="load-route">APM Terminal → El Monte, CA</div><div class="load-meta">20' dry van · Avail now · 26 mi</div><div class="load-tags"><span class="load-tag">New shipper</span><span class="load-tag">Escrow held</span></div></div><div><div class="load-rate">$520</div><div class="load-status">Open</div><button class="accept-btn">Accept</button></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">
+  <div class="ticker-item"><span class="dot"></span>Port of Los Angeles</div><div class="ticker-item"><span class="dot orange"></span>Port of Long Beach</div><div class="ticker-item"><span class="dot"></span>Direct connections</div><div class="ticker-item"><span class="dot orange"></span>5% flat fee</div><div class="ticker-item"><span class="dot"></span>Real-time dispatch</div><div class="ticker-item"><span class="dot orange"></span>No broker markup</div><div class="ticker-item"><span class="dot"></span>Instant carrier verification</div><div class="ticker-item"><span class="dot orange"></span>Transparent pricing</div>
+  <div class="ticker-item"><span class="dot"></span>Port of Los Angeles</div><div class="ticker-item"><span class="dot orange"></span>Port of Long Beach</div><div class="ticker-item"><span class="dot"></span>Direct connections</div><div class="ticker-item"><span class="dot orange"></span>5% flat fee</div><div class="ticker-item"><span class="dot"></span>Real-time dispatch</div><div class="ticker-item"><span class="dot orange"></span>No broker markup</div><div class="ticker-item"><span class="dot"></span>Instant carrier verification</div><div class="ticker-item"><span class="dot orange"></span>Transparent pricing</div>
+</div></div>
+
+<section class="problem-section">
+  <div class="section-header">
+    <div><div class="section-tag reveal">The problem</div><h2 class="section-title reveal reveal-delay-1">Brokers are taking<br>your money.</h2></div>
+    <p class="section-desc reveal reveal-delay-2">The drayage industry has run on the same broken model for decades. Shippers overpay. Truckers underearn. Brokers pocket the difference. PortRunners cuts them out entirely.</p>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-col old"><div class="col-label">The old way</div><div class="col-headline">Broker in<br>the middle</div><ul class="comparison-list"><li class="comparison-item"><span class="item-icon">✕</span>Shipper pays $1,200 for a move</li><li class="comparison-item"><span class="item-icon">✕</span>Broker pockets $240–$360 (20–30%)</li><li class="comparison-item"><span class="item-icon">✕</span>Trucker gets $840 — for doing all the work</li><li class="comparison-item"><span class="item-icon">✕</span>Phone tag to confirm every load</li><li class="comparison-item"><span class="item-icon">✕</span>No visibility on where the truck is</li><li class="comparison-item"><span class="item-icon">✕</span>Payment terms: net 30–45 days</li></ul></div>
+    <div class="problem-col new"><div class="col-label">PortRunners</div><div class="col-headline">Direct.<br>Transparent.</div><ul class="comparison-list"><li class="comparison-item"><span class="item-icon">✓</span>Shipper pays market rate — that's it</li><li class="comparison-item"><span class="item-icon">✓</span>PortRunners takes 5% flat, period</li><li class="comparison-item"><span class="item-icon">✓</span>Trucker keeps 95% — no negotiation needed</li><li class="comparison-item"><span class="item-icon">✓</span>Load posted, accepted, confirmed in-app</li><li class="comparison-item"><span class="item-icon">✓</span>Live GPS tracking from port to door</li><li class="comparison-item"><span class="item-icon">✓</span>Funds released on delivery confirmation</li></ul></div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section-header">
+    <div><div class="section-tag reveal">How it works</div><h2 class="section-title reveal reveal-delay-1">Three steps.<br>That's it.</h2></div>
+    <p class="section-desc reveal reveal-delay-2">We stripped out everything that slows freight down. What's left is a direct line between the people moving containers and the people who need them moved.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="step-num">01</div><span class="step-icon">📋</span><div class="step-title">Shipper posts a load</div><p class="step-body">Container details, pickup window, delivery destination. Takes under two minutes. No phone calls. No back-and-forth with brokers.</p><div class="step-accent"></div></div>
+    <div class="step reveal reveal-delay-1"><div class="step-num">02</div><span class="step-icon">🚛</span><div class="step-title">Trucker accepts the job</div><p class="step-body">Verified drayage carriers see the load instantly. Accept directly from the app. Route confirmed, rate locked — no negotiation theater.</p><div class="step-accent"></div></div>
+    <div class="step reveal reveal-delay-2"><div class="step-num">03</div><span class="step-icon">✓</span><div class="step-title">Container moves, both get paid</div><p class="step-body">Trucker keeps 95% of the rate. Shipper pays market price — not broker price. Funds clear on delivery. No net-30 waiting.</p><div class="step-accent"></div></div>
+  </div>
+</section>
+
+<section class="numbers-section">
+  <div class="section-header">
+    <div><div class="section-tag reveal">By the numbers</div><h2 class="section-title reveal reveal-delay-1">The LA/LB port<br>corridor.</h2></div>
+    <p class="section-desc reveal reveal-delay-2">The busiest port complex in the Western Hemisphere. Billions in freight moves through here every year — most of it still booked over the phone.</p>
+  </div>
+  <div class="numbers-grid">
+    <div class="number-card reveal"><div class="number-big"><span class="accent">$</span>300<span class="accent">B+</span></div><div class="number-label">Annual trade value</div><div class="number-sub">LA/LB handles ~40% of all US containerized imports</div></div>
+    <div class="number-card reveal reveal-delay-1"><div class="number-big">10<span class="accent">M+</span></div><div class="number-label">TEUs per year</div><div class="number-sub">Every container needs a drayage truck to move it inland</div></div>
+    <div class="number-card reveal reveal-delay-2"><div class="number-big"><span class="orange">20–30</span><span style="font-size:0.5em;color:var(--orange)">%</span></div><div class="number-label">Broker cut today</div><div class="number-sub">What truckers and shippers lose on every move through a broker</div></div>
+    <div class="number-card reveal reveal-delay-3"><div class="number-big"><span class="accent">5</span><span style="font-size:0.5em;color:var(--teal)">%</span></div><div class="number-label">PortRunners fee</div><div class="number-sub">Flat. Always. No hidden fees, surcharges, or surprises</div></div>
+  </div>
+</section>
+
+<div id="truckers"><div class="split" id="shippers">
+  <div class="split-panel trucker"><div class="panel-tag">For truckers</div><h3 class="panel-headline">Keep what<br>you earn.</h3><p class="panel-body">You're running the truck. You're paying for fuel, insurance, and maintenance. The broker shouldn't be taking 20–30% for making a phone call. PortRunners charges 5%. That's it.</p><ul class="perks"><li class="perk"><span class="perk-icon">→</span>Direct shipper connections, no middleman</li><li class="perk"><span class="perk-icon">→</span>Real-time load board for LA/LB port moves</li><li class="perk"><span class="perk-icon">→</span>Instant payment on delivery confirmation</li><li class="perk"><span class="perk-icon">→</span>5% platform fee, nothing hidden</li><li class="perk"><span class="perk-icon">→</span>FMCSA-verified onboarding in minutes</li><li class="perk"><span class="perk-icon">→</span>Priority loads for top-rated carriers</li></ul><div class="panel-decoration">$$$</div></div>
+  <div class="split-panel shipper"><div class="panel-tag">For shippers</div><h3 class="panel-headline">Rates you can<br>actually trust.</h3><p class="panel-body">Broker markups are invisible — you never know what the truck actually cost. On PortRunners, you see the carrier rate and a 5% platform fee. No surprises. No markup theater.</p><ul class="perks"><li class="perk"><span class="perk-icon">→</span>Verified drayage carriers, background-checked</li><li class="perk"><span class="perk-icon">→</span>Live container tracking from port to door</li><li class="perk"><span class="perk-icon">→</span>Transparent pricing — see the actual market rate</li><li class="perk"><span class="perk-icon">→</span>Automated load posting from your TMS</li><li class="perk"><span class="perk-icon">→</span>Demurrage alerts before fees hit</li><li class="perk"><span class="perk-icon">→</span>Dedicated support for volume shippers</li></ul><div class="panel-decoration">⚡</div></div>
+</div></div>
+
+<section class="trust-section">
+  <div class="section-header">
+    <div><div class="section-tag reveal">Built for trust</div><h2 class="section-title reveal reveal-delay-1">Every carrier.<br>Verified.</h2></div>
+    <p class="section-desc reveal reveal-delay-2">You shouldn't have to wonder if your carrier is legit. We check every trucker before they touch a load — automatically, instantly, every time.</p>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card reveal"><div class="trust-icon">🛡️</div><div class="trust-title">FMCSA verified</div><p class="trust-body">Every carrier on PortRunners is verified against FMCSA's SAFER database on signup. MC number, safety rating, operating authority, and insurance all checked automatically.</p></div>
+    <div class="trust-card reveal reveal-delay-1"><div class="trust-icon">📍</div><div class="trust-title">Live GPS tracking</div><p class="trust-body">Know exactly where your container is at all times. Real-time ELD-connected tracking from port pickup through final delivery — no more calling the driver for updates.</p></div>
+    <div class="trust-card reveal reveal-delay-2"><div class="trust-icon">💳</div><div class="trust-title">Escrow payments</div><p class="trust-body">Shipper funds are held in escrow on booking. Released to the trucker on delivery confirmation. No risk on either side. No net-30 waiting. No invoice chasing.</p></div>
+    <div class="trust-card reveal"><div class="trust-icon">⭐</div><div class="trust-title">Carrier ratings</div><p class="trust-body">Every completed move generates a rating on both sides. Top-rated truckers get priority load access. Shippers build a verified track record. Accountability built in.</p></div>
+    <div class="trust-card reveal reveal-delay-1"><div class="trust-icon">⚠️</div><div class="trust-title">Demurrage alerts</div><p class="trust-body">We monitor container free-time windows and alert shippers before per-diem fees kick in. Save $400–$800 per container in avoided demurrage charges on average.</p></div>
+    <div class="trust-card reveal reveal-delay-2"><div class="trust-icon">📞</div><div class="trust-title">Real support</div><p class="trust-body">When something goes sideways at the port, you reach a human who knows drayage — not a help desk reading from a script. Dedicated ops support for every active load.</p></div>
+  </div>
+</section>
+
+<section class="fee-section reveal">
+  <div><div class="section-tag">Our fee</div><span class="fee-number">5%<span class="fill">5%</span></span><div class="fee-label">Flat platform fee. Always.</div><div class="fee-sub">// industry brokers charge 20–30% · we charge 5%</div></div>
+  <div><div class="section-tag" style="margin-bottom:24px">Fee comparison</div><div class="fee-comparison">
+    <div class="fee-row"><span class="fee-who">Traditional broker</span><div class="fee-bar-wrap"><div class="fee-bar" style="width:90%"></div></div><span class="fee-pct">25%</span></div>
+    <div class="fee-row"><span class="fee-who">Digital freight broker</span><div class="fee-bar-wrap"><div class="fee-bar" style="width:60%"></div></div><span class="fee-pct">15%</span></div>
+    <div class="fee-row"><span class="fee-who">Load board listing</span><div class="fee-bar-wrap"><div class="fee-bar" style="width:30%"></div></div><span class="fee-pct">8%</span></div>
+    <div class="fee-row highlight"><span class="fee-who">PortRunners</span><div class="fee-bar-wrap"><div class="fee-bar" style="width:20%"></div></div><span class="fee-pct">5%</span></div>
+  </div></div>
+</section>
+
+<section class="social-section">
+  <div class="section-header">
+    <div><div class="section-tag reveal">Early feedback</div><h2 class="section-title reveal reveal-delay-1">What the port<br>corridor is saying.</h2></div>
+    <p class="section-desc reveal reveal-delay-2">We've been talking to truckers and freight forwarders at POLA and POLB. Here's what they told us.</p>
+  </div>
+  <div class="quote-grid">
+    <div class="quote-card reveal"><div class="quote-mark">"</div><p class="quote-text">I run four trucks out of the port. My broker takes 22% on every load. If PortRunners is real, that's an extra $3,000 a month back in my pocket. I'm in on day one.</p><div class="quote-name">INDEPENDENT OWNER-OPERATOR</div><div class="quote-role">10 years drayage · Wilmington, CA</div></div>
+    <div class="quote-card orange-q reveal reveal-delay-1"><div class="quote-mark">"</div><p class="quote-text">The biggest pain point is not knowing where the truck is. We're calling drivers all day. If the platform has real tracking and I can post loads in two minutes, that's a no-brainer.</p><div class="quote-name">FREIGHT FORWARDER, OPS MGR</div><div class="quote-role">Mid-size FF · 200+ containers/mo</div></div>
+    <div class="quote-card reveal reveal-delay-2"><div class="quote-mark">"</div><p class="quote-text">We get hit with demurrage constantly. Nobody alerts us until it's too late. Any platform that flags free-time windows before fees kick in would save us serious money every month.</p><div class="quote-name">SUPPLY CHAIN DIRECTOR</div><div class="quote-role">Mid-market importer · LA/LB regular</div></div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="final-eyebrow">Early access</div>
+  <h2 class="final-title">Get on the list</h2>
+  <p class="final-sub">// launching in the LA / LB port corridor · 2025</p>
+  <div class="final-toggle">
+    <button class="toggle-btn active" onclick="setFinalRole(this,'Trucker')">Trucker</button>
+    <button class="toggle-btn" onclick="setFinalRole(this,'Shipper')">Shipper</button>
+  </div>
+  <form class="final-form" onsubmit="submitWaitlist(event,'final')">
+    <input class="final-input" type="email" id="final-email" placeholder="your@email.com" required>
+    <button class="final-submit" type="submit">Join waitlist →</button>
+  </form>
+  <div class="success-msg" id="final-success" style="margin-top:16px">✓ You're on the list. We'll reach out before we launch.</div>
+  <p class="final-note">No spam. Just a heads-up when we go live.</p>
+</section>
+
+<footer>
+  <div class="footer-left">© 2025 PortRunners · Costa Mesa, CA · portrunners.net</div>
+  <div class="footer-links"><a href="#" class="footer-link">Privacy</a><a href="#" class="footer-link">Terms</a><a href="mailto:hello@portrunners.net" class="footer-link">Contact</a></div>
+  <div class="footer-right">@PortRunnersHQ</div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+let currentRole='Trucker';
+function setRole(btn,role){currentRole=role;document.querySelectorAll('.waitlist-toggle .toggle-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('role-label').textContent=role}
+function setFinalRole(btn,role){currentRole=role;document.querySelectorAll('.final-toggle .toggle-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function submitWaitlist(e,formId){e.preventDefault();const el=document.getElementById(formId+'-email');if(!el.value)return;console.log('Signup:',{email:el.value,role:currentRole});el.closest('form').style.display='none';if(formId==='hero')document.querySelector('.waitlist-toggle').style.display='none';document.getElementById(formId+'-success').classList.add('show')}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})})});
+</script>
+</body>
+</html>
