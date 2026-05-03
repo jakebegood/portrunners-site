@@ -242,7 +242,7 @@ footer{flex-direction:column;gap:12px;text-align:center}.footer-links{justify-co
         <button class="waitlist-submit" type="submit">Get early access →</button>
       </form>
       <div class="success-msg" id="hero-success">✓ You're on the list. We'll be in touch soon.</div>
-      <p class="waitlist-note">Launching 2026 · <span id="role-label">Trucker</span> spots filling fast</p>
+      <p class="waitlist-note">Launching 2025 · <span id="role-label">Trucker</span> spots filling fast</p>
     </div>
   </div>
   <div class="hero-right">
@@ -342,7 +342,7 @@ footer{flex-direction:column;gap:12px;text-align:center}.footer-links{justify-co
 <section class="final-cta">
   <div class="final-eyebrow">Early access</div>
   <h2 class="final-title">Get on the list</h2>
-  <p class="final-sub">// launching in the LA / LB port corridor · 2026</p>
+  <p class="final-sub">// launching in the LA / LB port corridor · 2025</p>
   <div class="final-toggle">
     <button class="toggle-btn active" onclick="setFinalRole(this,'Trucker')">Trucker</button>
     <button class="toggle-btn" onclick="setFinalRole(this,'Shipper')">Shipper</button>
@@ -356,7 +356,7 @@ footer{flex-direction:column;gap:12px;text-align:center}.footer-links{justify-co
 </section>
 
 <footer>
-  <div class="footer-left">© 2026 PortRunners · Costa Mesa, CA · portrunners.net</div>
+  <div class="footer-left">© 2025 PortRunners · Costa Mesa, CA · portrunners.net</div>
   <div class="footer-links"><a href="#" class="footer-link">Privacy</a><a href="#" class="footer-link">Terms</a><a href="mailto:hello@portrunners.net" class="footer-link">Contact</a></div>
   <div class="footer-right">@PortRunnersHQ</div>
 </footer>
@@ -367,7 +367,8 @@ window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scro
 let currentRole='Trucker';
 function setRole(btn,role){currentRole=role;document.querySelectorAll('.waitlist-toggle .toggle-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('role-label').textContent=role}
 function setFinalRole(btn,role){currentRole=role;document.querySelectorAll('.final-toggle .toggle-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function submitWaitlist(e,formId){e.preventDefault();const el=document.getElementById(formId+'-email');if(!el.value)return;console.log('Signup:',{email:el.value,role:currentRole});el.closest('form').style.display='none';if(formId==='hero')document.querySelector('.waitlist-toggle').style.display='none';document.getElementById(formId+'-success').classList.add('show')}
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbxOcAZZqqP4vZhu-n7qp1Km8DyeyqyEh9gCUR_dpTH0n9Pj-sYwdcSOmR1g9ExsPovCng/exec';
+function submitWaitlist(e,formId){e.preventDefault();const el=document.getElementById(formId+'-email');if(!el.value)return;const btn=el.closest('form').querySelector('button[type="submit"]');const orig=btn.textContent;btn.textContent='Submitting...';btn.disabled=true;const params=new URLSearchParams();params.append('email',el.value);params.append('role',currentRole);params.append('name','');fetch(SHEETS_URL,{method:'POST',mode:'no-cors',body:params}).then(()=>{el.closest('form').style.display='none';if(formId==='hero')document.querySelector('.waitlist-toggle').style.display='none';document.getElementById(formId+'-success').classList.add('show')}).catch(err=>{console.error('Signup error:',err);btn.textContent=orig;btn.disabled=false;alert('Something went wrong. Please try again.')})}
 const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})})});
